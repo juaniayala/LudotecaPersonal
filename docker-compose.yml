@@ -1,0 +1,16 @@
+services:
+  ludoteca:
+    build: .
+    container_name: ludoteca-digital
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - BGG_API_TOKEN=${BGG_API_TOKEN:-}
+      - NEXT_PUBLIC_LUDOTECA_NAME=${NEXT_PUBLIC_LUDOTECA_NAME:-Mi Ludoteca}
+      - LUDOTECA_PIN=${LUDOTECA_PIN:-}
+    volumes:
+      - ./data:/app/data
+      - ./storage:/app/storage

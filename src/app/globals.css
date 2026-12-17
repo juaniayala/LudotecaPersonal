@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="walnut"] {
+  --bg-wall: #17120e;
+  --bg-wall-accent: #241b14;
+  --bg-panel: #211813;
+  --bg-panel-elevated: #2b2019;
+  --text-primary: #f7efe4;
+  --text-secondary: #cbb9a4;
+  --text-muted: #98846f;
+  --border-subtle: rgba(226, 188, 138, 0.16);
+  --accent-gold: #e4b363;
+  --accent-gold-hover: #f0c479;
+
+  /* Wood Shelf Colors - Dark Walnut */
+  --shelf-back-top: #1e1510;
+  --shelf-back-bottom: #120d0a;
+  --shelf-frame-border: #3c291c;
+  --plank-top-lip: #8c5c38;
+  --plank-face-start: #633e24;
+  --plank-face-mid: #4c2e19;
+  --plank-face-end: #382010;
+  --plank-bottom-edge: #211108;
+  --plank-shadow: rgba(0, 0, 0, 0.72);
+  --spotlight-glow: rgba(247, 197, 120, 0.08);
+}
+
+[data-theme="oak"] {
+  --bg-wall: #f4ede2;
+  --bg-wall-accent: #eadfcd;
+  --bg-panel: #fbf7f0;
+  --bg-panel-elevated: #ffffff;
+  --text-primary: #2a1d13;
+  --text-secondary: #5e4937;
+  --text-muted: #8a735e;
+  --border-subtle: rgba(120, 82, 45, 0.18);
+  --accent-gold: #b56e22;
+  --accent-gold-hover: #995916;
+
+  /* Wood Shelf Colors - Warm Natural Oak */
+  --shelf-back-top: #dfd0bc;
+  --shelf-back-bottom: #cbb69b;
+  --shelf-frame-border: #b89062;
+  --plank-top-lip: #e3ba86;
+  --plank-face-start: #c8965c;
+  --plank-face-mid: #b37f46;
+  --plank-face-end: #9b6a35;
+  --plank-bottom-edge: #734b21;
+  --plank-shadow: rgba(66, 40, 14, 0.34);
+  --spotlight-glow: rgba(255, 249, 235, 0.45);
+}
+
+body {
+  background-color: var(--bg-wall);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, var(--bg-wall-accent) 0%, transparent 70%);
+  color: var(--text-primary);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+/* Realistic Wooden Shelf Compartment */
+.wooden-alcove {
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--spotlight-glow) 0%, transparent 72%),
+    linear-gradient(180deg, var(--shelf-back-top) 0%, var(--shelf-back-bottom) 100%);
+  border-left: 10px solid var(--plank-face-mid);
+  border-right: 10px solid var(--plank-face-mid);
+  border-top: 8px solid var(--plank-face-end);
+  box-shadow:
+    inset 0 18px 28px -10px rgba(0, 0, 0, 0.55),
+    inset 12px 0 20px -12px rgba(0, 0, 0, 0.45),
+    inset -12px 0 20px -12px rgba(0, 0, 0, 0.45);
+}
+
+/* 3D Wooden Plank where board game boxes rest */
+.wooden-plank {
+  height: 24px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.02) 0px,
+      rgba(255, 255, 255, 0.02) 38px,
+      rgba(0, 0, 0, 0.035) 38px,
+      rgba(0, 0, 0, 0.035) 82px
+    ),
+    linear-gradient(
+      180deg,
+      var(--plank-top-lip) 0px,
+      var(--plank-face-start) 3px,
+      var(--plank-face-mid) 13px,
+      var(--plank-face-end) 21px,
+      var(--plank-bottom-edge) 24px
+    );
+  box-shadow:
+    0 14px 22px -4px var(--plank-shadow),
+    0 4px 8px rgba(0, 0, 0, 0.35);
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+/* Physical Board Game Box Effect */
+.boardgame-box-shadow {
+  box-shadow:
+    5px 0 0 0 rgba(25, 18, 13, 0.72),
+    6px 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 10px 18px -3px rgba(0, 0, 0, 0.68),
+    0 3px 6px rgba(0, 0, 0, 0.45);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .boardgame-box-shadow {
+  transform: translateY(-9px) scale(1.028);
+  box-shadow:
+    7px 4px 0 0 rgba(25, 18, 13, 0.65),
+    0 22px 30px -6px rgba(0, 0, 0, 0.75),
+    0 8px 14px rgba(0, 0, 0, 0.5);
+}
+
+/* BGG Hexagon Clip */
+.bgg-hexagon {
+  clip-path: polygon(25% 4%, 75% 4%, 98% 50%, 75% 96%, 25% 96%, 2% 50%);
+}
+
+/* Brass Nameplate on Shelf */
+.brass-plate {
+  background: linear-gradient(135deg, #d9aa5b 0%, #b58035 50%, #946320 100%);
+  color: #1d1206;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 245, 220, 0.65),
+    0 2px 6px rgba(0, 0, 0, 0.45);
+}

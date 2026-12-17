@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+next-env.d.ts
+
+# Local database and uploaded files
+data/*.db
+data/*.db-shm
+data/*.db-wal
+storage/covers/*
+!storage/covers/.gitkeep
+storage/manuals/*
+!storage/manuals/.gitkeep
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs & TypeScript build cache
+*.log
+*.tsbuildinfo
