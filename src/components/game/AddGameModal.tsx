@@ -342,17 +342,22 @@ export function AddGameModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-5"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-5"
       onClick={onClose}
     >
       <div
-        className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-primary)] shadow-2xl"
+        className="relative max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-t-2xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] pb-[env(safe-area-inset-bottom)] text-[var(--text-primary)] shadow-2xl sm:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Mobile sheet pill handle */}
+        <div className="flex justify-center pt-2 sm:hidden">
+          <div className="h-1 w-10 rounded-full bg-white/20" />
+        </div>
+
         {/* Header + Tabs */}
-        <div className="sticky top-0 z-20 border-b border-[var(--border-subtle)] bg-[var(--bg-panel)]/95 px-5 pt-4 pb-3 backdrop-blur">
+        <div className="sticky top-0 z-20 border-b border-[var(--border-subtle)] bg-[var(--bg-panel)]/95 px-4 pt-3 pb-3 backdrop-blur sm:px-5 sm:pt-4">
           <div className="flex items-center justify-between">
-            <h2 className="font-serif text-xl font-bold">
+            <h2 className="font-serif text-lg font-bold sm:text-xl">
               Agregar a mi Ludoteca
             </h2>
             <button
@@ -364,7 +369,7 @@ export function AddGameModal({
             </button>
           </div>
 
-          <div className="mt-3 flex gap-2">
+          <div className="no-scrollbar mt-2.5 flex gap-1.5 overflow-x-auto sm:mt-3 sm:gap-2">
             {(
               [
                 ["bgg", "Buscar en BGG"],
@@ -379,7 +384,7 @@ export function AddGameModal({
                   setTab(key);
                   setError(null);
                 }}
-                className={`rounded-lg px-3.5 py-1.5 text-xs font-bold transition-colors ${
+                className={`shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
                   tab === key
                     ? "bg-amber-500 text-stone-950"
                     : "border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:bg-white/5"
@@ -434,7 +439,7 @@ export function AddGameModal({
                     placeholder="Escribí el nombre del juego (ej: Wingspan, Catan, Root, Azul...)"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-black/20 py-2 pr-3 pl-9 text-sm focus:border-amber-500 focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-subtle)] bg-black/20 py-2 pr-3 pl-9 text-base sm:text-sm focus:border-amber-500 focus:outline-none"
                   />
                 </div>
                 <button

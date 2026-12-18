@@ -183,39 +183,44 @@ export function SettingsAndStatsModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-5"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-5"
       onClick={onClose}
     >
       <div
-        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-primary)] shadow-2xl"
+        className="relative max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] pb-[env(safe-area-inset-bottom)] text-[var(--text-primary)] shadow-2xl sm:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Mobile sheet pill handle */}
+        <div className="flex justify-center pt-2 sm:hidden">
+          <div className="h-1 w-10 rounded-full bg-white/20" />
+        </div>
+
         {/* Header */}
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-panel)]/95 px-5 py-4 backdrop-blur">
-          <div className="flex gap-2">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-panel)]/95 px-4 py-3 backdrop-blur sm:px-5 sm:py-4">
+          <div className="no-scrollbar flex gap-1.5 overflow-x-auto sm:gap-2">
             <button
               type="button"
               onClick={() => setTab("settings")}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold ${
+              className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold sm:px-3 ${
                 tab === "settings"
                   ? "bg-amber-500 text-stone-950"
                   : "border border-[var(--border-subtle)] text-[var(--text-secondary)]"
               }`}
             >
               <Settings className="h-3.5 w-3.5" />
-              Configuración y Token BGG
+              Ajustes y Token
             </button>
             <button
               type="button"
               onClick={() => setTab("stats")}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold ${
+              className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold sm:px-3 ${
                 tab === "stats"
                   ? "bg-amber-500 text-stone-950"
                   : "border border-[var(--border-subtle)] text-[var(--text-secondary)]"
               }`}
             >
               <BarChart3 className="h-3.5 w-3.5" />
-              Estadísticas y Préstamos
+              Estadísticas
             </button>
           </div>
 

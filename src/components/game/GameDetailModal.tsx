@@ -315,15 +315,20 @@ export function GameDetailModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-3 backdrop-blur-sm sm:p-5"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-5"
       onClick={onClose}
     >
       <div
-        className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] text-[var(--text-primary)] shadow-2xl"
+        className="relative max-h-[92dvh] w-full max-w-4xl overflow-y-auto rounded-t-2xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] pb-[env(safe-area-inset-bottom)] text-[var(--text-primary)] shadow-2xl sm:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Mobile sheet pill handle */}
+        <div className="flex justify-center pt-2 sm:hidden">
+          <div className="h-1 w-10 rounded-full bg-white/20" />
+        </div>
+
         {/* Top Bar */}
-        <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-panel)]/95 px-5 py-3.5 backdrop-blur">
+        <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-panel)]/95 px-4 py-3 backdrop-blur sm:px-5 sm:py-3.5">
           <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
             <span
               className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-semibold ${avail.badgeClass}`}
@@ -624,10 +629,10 @@ export function GameDetailModal({
                     <img
                       src={game.coverUrl}
                       alt={`Portada completa de ${game.title}`}
-                      className="max-h-[320px] w-auto object-contain rounded"
+                      className="max-h-[210px] w-auto rounded object-contain sm:max-h-[320px]"
                     />
                   ) : (
-                    <div className="flex h-[270px] w-[200px] items-center justify-center rounded bg-stone-800 p-4 text-center font-serif text-lg font-bold text-amber-100">
+                    <div className="flex h-[200px] w-[150px] items-center justify-center rounded bg-stone-800 p-4 text-center font-serif text-base font-bold text-amber-100 sm:h-[270px] sm:w-[200px] sm:text-lg">
                       {game.title}
                     </div>
                   )}
@@ -944,10 +949,21 @@ export function GameDetailModal({
                     <div className="flex flex-wrap items-center gap-1.5">
                       {game.manualPdfPath && (
                         <>
+                          {/* Mobile opens native browser PDF viewer (best pinch-to-zoom & multi-page on iOS/Android) */}
+                          <a
+                            href={`/api/files/manuals/${game.id}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-teal-500 sm:hidden"
+                          >
+                            <FileText className="h-3.5 w-3.5" />
+                            Abrir Manual PDF
+                          </a>
+                          {/* Tablet & Desktop opens embedded PDF reader modal */}
                           <button
                             type="button"
                             onClick={() => setReadingPdf(true)}
-                            className="inline-flex items-center gap-1.5 rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-teal-500"
+                            className="hidden items-center gap-1.5 rounded-lg bg-teal-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-teal-500 sm:inline-flex"
                           >
                             <FileText className="h-3.5 w-3.5" />
                             Leer Manual PDF

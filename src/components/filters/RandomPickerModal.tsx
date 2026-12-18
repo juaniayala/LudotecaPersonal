@@ -68,11 +68,11 @@ export function RandomPickerModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-md rounded-2xl border border-amber-500/40 bg-[var(--bg-panel)] p-6 text-center text-[var(--text-primary)] shadow-2xl"
+        className="relative w-full max-w-md rounded-t-2xl border border-amber-500/40 bg-[var(--bg-panel)] p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-center text-[var(--text-primary)] shadow-2xl sm:rounded-2xl sm:p-6"
         onClick={(e) => e.stopPropagation()}
       >
         <button

@@ -51,13 +51,29 @@
   --spotlight-glow: rgba(255, 249, 235, 0.45);
 }
 
+html,
+body {
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   background-color: var(--bg-wall);
   background-image:
     radial-gradient(ellipse at 50% 0%, var(--bg-wall-accent) 0%, transparent 70%);
   color: var(--text-primary);
   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Hide scrollbars on horizontal chip strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Realistic Wooden Shelf Compartment */
@@ -65,18 +81,30 @@ body {
   background:
     radial-gradient(ellipse at 50% 0%, var(--spotlight-glow) 0%, transparent 72%),
     linear-gradient(180deg, var(--shelf-back-top) 0%, var(--shelf-back-bottom) 100%);
-  border-left: 10px solid var(--plank-face-mid);
-  border-right: 10px solid var(--plank-face-mid);
-  border-top: 8px solid var(--plank-face-end);
+  border-left: 6px solid var(--plank-face-mid);
+  border-right: 6px solid var(--plank-face-mid);
+  border-top: 6px solid var(--plank-face-end);
   box-shadow:
-    inset 0 18px 28px -10px rgba(0, 0, 0, 0.55),
-    inset 12px 0 20px -12px rgba(0, 0, 0, 0.45),
-    inset -12px 0 20px -12px rgba(0, 0, 0, 0.45);
+    inset 0 14px 22px -10px rgba(0, 0, 0, 0.55),
+    inset 8px 0 16px -10px rgba(0, 0, 0, 0.45),
+    inset -8px 0 16px -10px rgba(0, 0, 0, 0.45);
+}
+
+@media (min-width: 640px) {
+  .wooden-alcove {
+    border-left-width: 10px;
+    border-right-width: 10px;
+    border-top-width: 8px;
+    box-shadow:
+      inset 0 18px 28px -10px rgba(0, 0, 0, 0.55),
+      inset 12px 0 20px -12px rgba(0, 0, 0, 0.45),
+      inset -12px 0 20px -12px rgba(0, 0, 0, 0.45);
+  }
 }
 
 /* 3D Wooden Plank where board game boxes rest */
 .wooden-plank {
-  height: 24px;
+  height: 18px;
   background:
     repeating-linear-gradient(
       90deg,
@@ -88,35 +116,66 @@ body {
     linear-gradient(
       180deg,
       var(--plank-top-lip) 0px,
-      var(--plank-face-start) 3px,
-      var(--plank-face-mid) 13px,
-      var(--plank-face-end) 21px,
-      var(--plank-bottom-edge) 24px
+      var(--plank-face-start) 2px,
+      var(--plank-face-mid) 10px,
+      var(--plank-face-end) 15px,
+      var(--plank-bottom-edge) 18px
     );
   box-shadow:
-    0 14px 22px -4px var(--plank-shadow),
-    0 4px 8px rgba(0, 0, 0, 0.35);
+    0 10px 16px -4px var(--plank-shadow),
+    0 3px 6px rgba(0, 0, 0, 0.35);
   border-bottom-left-radius: 4px;
   border-bottom-right-radius: 4px;
+}
+
+@media (min-width: 640px) {
+  .wooden-plank {
+    height: 24px;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.02) 0px,
+        rgba(255, 255, 255, 0.02) 38px,
+        rgba(0, 0, 0, 0.035) 38px,
+        rgba(0, 0, 0, 0.035) 82px
+      ),
+      linear-gradient(
+        180deg,
+        var(--plank-top-lip) 0px,
+        var(--plank-face-start) 3px,
+        var(--plank-face-mid) 13px,
+        var(--plank-face-end) 21px,
+        var(--plank-bottom-edge) 24px
+      );
+    box-shadow:
+      0 14px 22px -4px var(--plank-shadow),
+      0 4px 8px rgba(0, 0, 0, 0.35);
+  }
 }
 
 /* Physical Board Game Box Effect */
 .boardgame-box-shadow {
   box-shadow:
-    5px 0 0 0 rgba(25, 18, 13, 0.72),
-    6px 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 10px 18px -3px rgba(0, 0, 0, 0.68),
-    0 3px 6px rgba(0, 0, 0, 0.45);
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    4px 0 0 0 rgba(25, 18, 13, 0.72),
+    5px 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 8px 14px -3px rgba(0, 0, 0, 0.68),
+    0 2px 5px rgba(0, 0, 0, 0.45);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.group:hover .boardgame-box-shadow {
-  transform: translateY(-9px) scale(1.028);
-  box-shadow:
-    7px 4px 0 0 rgba(25, 18, 13, 0.65),
-    0 22px 30px -6px rgba(0, 0, 0, 0.75),
-    0 8px 14px rgba(0, 0, 0, 0.5);
+.group:active .boardgame-box-shadow {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .boardgame-box-shadow {
+    transform: translateY(-9px) scale(1.028);
+    box-shadow:
+      7px 4px 0 0 rgba(25, 18, 13, 0.65),
+      0 22px 30px -6px rgba(0, 0, 0, 0.75),
+      0 8px 14px rgba(0, 0, 0, 0.5);
+  }
 }
 
 /* BGG Hexagon Clip */

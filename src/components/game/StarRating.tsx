@@ -14,8 +14,8 @@ interface StarRatingProps {
 const SIZE_MAP = {
   xs: "w-3 h-3",
   sm: "w-3.5 h-3.5",
-  md: "w-5 h-5",
-  lg: "w-6 h-6",
+  md: "w-6 h-6 sm:w-5 sm:h-5",
+  lg: "w-7 h-7 sm:w-6 sm:h-6",
 };
 
 export function StarRating({
@@ -32,7 +32,6 @@ export function StarRating({
   const handleClick = (starIndex: number, isLeftHalf: boolean) => {
     if (readOnly || !onChange) return;
     const target = isLeftHalf ? starIndex - 0.5 : starIndex;
-    // Clicking exact current rating resets to 0
     onChange(value === target ? 0 : target);
   };
 
@@ -41,7 +40,7 @@ export function StarRating({
       className="inline-flex items-center gap-1"
       onMouseLeave={() => !readOnly && setHoverVal(null)}
     >
-      <div className="inline-flex items-center gap-0.5">
+      <div className="inline-flex items-center gap-1 sm:gap-0.5">
         {[1, 2, 3, 4, 5].map((starIdx) => {
           const full = displayVal >= starIdx;
           const half = !full && displayVal >= starIdx - 0.5;
@@ -50,7 +49,9 @@ export function StarRating({
             <div
               key={starIdx}
               className={`relative inline-flex ${
-                readOnly ? "" : "cursor-pointer transition-transform hover:scale-110"
+                readOnly
+                  ? ""
+                  : "cursor-pointer py-0.5 transition-transform active:scale-125 sm:hover:scale-110"
               }`}
               onMouseMove={(e) => {
                 if (readOnly) return;
@@ -78,7 +79,7 @@ export function StarRating({
               {/* Filled full or half overlay */}
               {(full || half) && (
                 <span
-                  className="pointer-events-none absolute inset-0 overflow-hidden"
+                  className="pointer-events-none absolute inset-y-0.5 left-0 overflow-hidden"
                   style={{ width: half ? "50%" : "100%" }}
                 >
                   <Star
