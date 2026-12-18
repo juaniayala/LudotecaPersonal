@@ -87,6 +87,7 @@ export interface BggSearchResult {
 export interface BggThingDetails {
   bggId: number;
   title: string;
+  alternateNames: string[];
   yearPublished: number | null;
   description: string;
   imageUrl: string | null;

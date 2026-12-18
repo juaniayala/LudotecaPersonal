@@ -62,6 +62,7 @@ export function AddGameModal({
   const [results, setResults] = useState<BggSearchResult[]>([]);
   const [loadingDetailId, setLoadingDetailId] = useState<number | null>(null);
   const [preview, setPreview] = useState<BggThingDetails | null>(null);
+  const [bggTitle, setBggTitle] = useState("");
   const [bggStars, setBggStars] = useState(0);
   const [bggShelf, setBggShelf] = useState("");
   const [bggManualStatus, setBggManualStatus] =
@@ -134,7 +135,29 @@ export function AddGameModal({
       const res = await fetch(`/api/bgg/thing/${item.bggId}`);
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Error cargando ficha de BGG");
-      setPreview(data.game);
+      const detail: BggThingDetails = data.game;
+      setPreview(detail);
+      // Prefer the matched search title (e.g. Spanish name) if it differs from English primary
+      if (
+        item.title &&
+        item.title.toLowerCase() !== detail.title.toLowerCase()
+      ) {
+        setBggTitle(item.title);
+      } else {
+        const qNorm = query
+          .trim()
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+        const matchedAlt = (detail.alternateNames || []).find((alt) =>
+          alt
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .includes(qNorm)
+        );
+        setBggTitle(matchedAlt || detail.title);
+      }
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -152,7 +175,7 @@ export function AddGameModal({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           bggId: preview.bggId,
-          title: preview.title,
+          title: bggTitle.trim() || preview.title,
           yearPublished: preview.yearPublished,
           description: preview.description,
           coverBggUrl: preview.imageUrl || preview.thumbnailUrl,
@@ -490,11 +513,42 @@ export function AddGameModal({
 
                     <div className="space-y-3">
                       <div className="flex items-start justify-between gap-2">
-                        <div>
-                          <h3 className="font-serif text-xl font-bold">
-                            {preview.title}
-                          </h3>
+                        <div className="min-w-0 flex-1 space-y-1.5">
+                          <label className="block text-[11px] font-semibold text-[var(--text-secondary)]">
+                            Nombre en tu ludoteca (podés editarlo o elegir otra edición)
+                          </label>
+                          <input
+                            type="text"
+                            value={bggTitle}
+                            onChange={(e) => setBggTitle(e.target.value)}
+                            className="w-full rounded-lg border border-[var(--border-subtle)] bg-black/25 px-3 py-1.5 font-serif text-base font-bold text-[var(--text-primary)] focus:border-amber-500 focus:outline-none"
+                          />
+                          {preview.alternateNames &&
+                            preview.alternateNames.length > 0 && (
+                              <select
+                                value=""
+                                onChange={(e) => {
+                                  if (e.target.value) setBggTitle(e.target.value);
+                                }}
+                                className="w-full rounded-lg border border-[var(--border-subtle)] bg-stone-900 px-2.5 py-1 text-[11px] text-amber-200"
+                              >
+                                <option value="">
+                                  Elegir otro nombre / edición de BGG ({preview.alternateNames.length + 1})...
+                                </option>
+                                <option value={preview.title}>
+                                  {preview.title} (Original BGG)
+                                </option>
+                                {preview.alternateNames.map((alt) => (
+                                  <option key={alt} value={alt}>
+                                    {alt}
+                                  </option>
+                                ))}
+                              </select>
+                            )}
                           <p className="text-xs text-[var(--text-muted)]">
+                            {preview.title !== bggTitle && (
+                              <span>Original: {preview.title} · </span>
+                            )}
                             {preview.yearPublished || "Año s/d"} ·{" "}
                             {formatPlayers(
                               preview.minPlayers,

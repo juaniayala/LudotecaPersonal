@@ -383,7 +383,7 @@ export async function getBggMultipleThings(
 
   for (const id of uniqueIds) {
     if (!forceRefresh) {
-      const cached = getCachedBgg<BggThingDetails>(`thing:${id}`);
+      const cached = getCachedBgg<BggThingDetails>(`thing:v2:${id}`);
       if (cached) {
         found.push(cached);
         continue;
@@ -411,6 +411,15 @@ export async function getBggMultipleThings(
         names.find((n) => n["@_type"] === "primary")?.["@_value"] ||
         names[0]?.["@_value"] ||
         `Juego #${id}`;
+      const decodedPrimary = decodeHtmlEntities(primaryName);
+      const alternateNames = Array.from(
+        new Set(
+          names
+            .filter((n) => n["@_type"] === "alternate")
+            .map((n) => decodeHtmlEntities(n["@_value"] || ""))
+            .filter((n) => Boolean(n) && n !== decodedPrimary)
+        )
+      );
 
       const yearRaw = (
         item.yearpublished as Record<string, string> | undefined
@@ -483,7 +492,8 @@ export async function getBggMultipleThings(
 
       const detail: BggThingDetails = {
         bggId: id,
-        title: decodeHtmlEntities(primaryName),
+        title: decodedPrimary,
+        alternateNames,
         yearPublished: yearRaw ? Number(yearRaw) || null : null,
         description: decodeHtmlEntities(String(item.description || "")),
         imageUrl: item.image ? String(item.image).trim() : null,
@@ -502,7 +512,7 @@ export async function getBggMultipleThings(
         mechanics,
       };
 
-      setCachedBgg(`thing:${id}`, detail, 24 * 60 * 60 * 1000);
+      setCachedBgg(`thing:v2:${id}`, detail, 24 * 60 * 60 * 1000);
       found.push(detail);
     }
   }
