@@ -424,15 +424,15 @@ export function FilterBar({
               onChange={(e) =>
                 onGroupByChange(e.target.value as GroupByOption)
               }
-              aria-label="Agrupar estantes por"
-              className="max-w-[138px] rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-panel-elevated)] px-2 py-1 text-[11px] text-[var(--text-primary)] sm:max-w-none sm:text-xs"
+              aria-label="Agrupar juegos por"
+              className="max-w-[145px] rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-panel-elevated)] px-2 py-1 text-[11px] text-[var(--text-primary)] sm:max-w-none sm:text-xs"
             >
-              <option value="none">Estantes continuos</option>
-              <option value="shelf">Por Estante</option>
+              <option value="none">Todos juntos</option>
               <option value="category">Por Categoría</option>
               <option value="difficulty">Por Dificultad</option>
               <option value="stars">Por Estrellas</option>
               <option value="availability">Disponibilidad</option>
+              <option value="shelf">Por Ubicación</option>
             </select>
           )}
 
@@ -446,9 +446,9 @@ export function FilterBar({
                   ? "bg-amber-500 text-stone-950"
                   : "text-[var(--text-secondary)]"
               }`}
-              title="Estantería con etiquetas bajo cada caja"
+              title="Grilla de tarjetas con datos"
             >
-              Estantes
+              Galería
             </button>
             <button
               type="button"
@@ -458,10 +458,10 @@ export function FilterBar({
                   ? "bg-amber-500 text-stone-950"
                   : "text-[var(--text-secondary)]"
               }`}
-              title="Solo las cajas puras apoyadas en la madera"
+              title="Solo portadas completas"
             >
               <LayoutGrid className="h-3 w-3" />
-              <span className="hidden xs:inline sm:inline">Cajas</span>
+              <span className="hidden xs:inline sm:inline">Portadas</span>
             </button>
             <button
               type="button"

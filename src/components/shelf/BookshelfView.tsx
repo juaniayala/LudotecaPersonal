@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { BookOpen, Clock, ExternalLink, Users } from "lucide-react";
 import type { Game } from "@/db/types";
 import {
@@ -12,7 +11,7 @@ import {
   getManualMeta,
 } from "@/lib/game-utils";
 import { StarRating } from "@/components/game/StarRating";
-import { WoodenShelfRow } from "./WoodenShelfRow";
+import { GameBoxCard } from "./GameBoxCard";
 
 export type GroupByOption =
   | "none"
@@ -32,28 +31,12 @@ interface BookshelfViewProps {
   onQuickRate?: (game: Game, rating: number) => void;
 }
 
-function chunkArray<T>(items: T[], perRow: number): T[][] {
-  const chunks: T[][] = [];
-  for (let i = 0; i < items.length; i += perRow) {
-    chunks.push(items.slice(i, i + perRow));
-  }
-  return chunks;
-}
-
-interface ShelfPlankRow {
-  title?: string;
-  subtitle?: string;
-  totalInGroup?: number;
-  games: Game[];
-}
-
-function buildShelfPlanks(
+function buildGroups(
   games: Game[],
-  groupBy: GroupByOption,
-  boxesPerPlank: number
-): ShelfPlankRow[] {
+  groupBy: GroupByOption
+): Array<{ title?: string; games: Game[] }> {
   if (groupBy === "none") {
-    return chunkArray(games, boxesPerPlank).map((chunk) => ({ games: chunk }));
+    return [{ games }];
   }
 
   const map = new Map<string, Game[]>();
@@ -63,24 +46,26 @@ function buildShelfPlanks(
     map.set(key, list);
   };
 
-  let orderedGroups: Array<{ title: string; games: Game[] }> = [];
-
   if (groupBy === "shelf") {
     for (const g of games) {
-      push(g.shelfName || "Estante General", g);
+      push(g.shelfName || "General", g);
     }
-    orderedGroups = Array.from(map.entries())
+    return Array.from(map.entries())
       .sort(([a], [b]) => a.localeCompare(b, "es"))
       .map(([title, list]) => ({ title, games: list }));
-  } else if (groupBy === "category") {
+  }
+
+  if (groupBy === "category") {
     for (const g of games) {
       const primaryCat = g.categories[0] || "Sin categoría";
       push(primaryCat, g);
     }
-    orderedGroups = Array.from(map.entries())
+    return Array.from(map.entries())
       .sort((a, b) => b[1].length - a[1].length)
       .map(([title, list]) => ({ title, games: list }));
-  } else if (groupBy === "difficulty") {
+  }
+
+  if (groupBy === "difficulty") {
     const order = [
       "Ligero",
       "Medio-Ligero",
@@ -93,13 +78,15 @@ function buildShelfPlanks(
       const info = getDifficultyInfo(g.weightDifficulty);
       push(info.shortLabel, g);
     }
-    orderedGroups = order
+    return order
       .filter((k) => map.has(k))
       .map((k) => ({
         title: k === "S/D" ? "Dificultad sin clasificar" : `Dificultad: ${k}`,
         games: map.get(k)!,
       }));
-  } else if (groupBy === "stars") {
+  }
+
+  if (groupBy === "stars") {
     const buckets: Array<{ key: string; match: (r: number) => boolean }> = [
       { key: "5 ★ — Imprescindibles", match: (r) => r >= 4.75 },
       { key: "4 ★ — Muy buenos", match: (r) => r >= 3.75 && r < 4.75 },
@@ -111,38 +98,24 @@ function buildShelfPlanks(
       const b = buckets.find((bk) => bk.match(g.personalRating))!;
       push(b.key, g);
     }
-    orderedGroups = buckets
+    return buckets
       .filter((b) => map.has(b.key))
       .map((b) => ({ title: b.key, games: map.get(b.key)! }));
-  } else {
-    const availOrder = [
-      { key: "available", label: "Disponibles en Estante" },
-      { key: "playing", label: "En Mesa Jugando" },
-      { key: "loaned", label: "Prestados" },
-      { key: "maintenance", label: "En Revisión" },
-      { key: "wishlist", label: "Lista de Deseos" },
-    ];
-    for (const g of games) {
-      push(g.availabilityStatus, g);
-    }
-    orderedGroups = availOrder
-      .filter((a) => map.has(a.key))
-      .map((a) => ({ title: a.label, games: map.get(a.key)! }));
   }
 
-  // Sub-chunk each group into wooden planks so every horizontal row sits on wood!
-  const planks: ShelfPlankRow[] = [];
-  for (const grp of orderedGroups) {
-    const subChunks = chunkArray(grp.games, boxesPerPlank);
-    subChunks.forEach((chunk, idx) => {
-      planks.push({
-        title: idx === 0 ? grp.title : undefined,
-        totalInGroup: idx === 0 ? grp.games.length : undefined,
-        games: chunk,
-      });
-    });
+  const availOrder = [
+    { key: "available", label: "Disponibles" },
+    { key: "playing", label: "En Mesa Jugando" },
+    { key: "loaned", label: "Prestados" },
+    { key: "maintenance", label: "En Revisión" },
+    { key: "wishlist", label: "Lista de Deseos" },
+  ];
+  for (const g of games) {
+    push(g.availabilityStatus, g);
   }
-  return planks;
+  return availOrder
+    .filter((a) => map.has(a.key))
+    .map((a) => ({ title: a.label, games: map.get(a.key)! }));
 }
 
 export function BookshelfView({
@@ -152,30 +125,10 @@ export function BookshelfView({
   onSelectGame,
   onQuickRate,
 }: BookshelfViewProps) {
-  const [boxesPerPlank, setBoxesPerPlank] = useState(6);
-
-  useEffect(() => {
-    function updatePerPlank() {
-      const w = window.innerWidth;
-      if (w < 640) {
-        setBoxesPerPlank(2);
-      } else if (w < 900) {
-        setBoxesPerPlank(3);
-      } else if (w < 1180) {
-        setBoxesPerPlank(4);
-      } else {
-        setBoxesPerPlank(6);
-      }
-    }
-    updatePerPlank();
-    window.addEventListener("resize", updatePerPlank);
-    return () => window.removeEventListener("resize", updatePerPlank);
-  }, []);
-
   if (viewMode === "list") {
     return (
       <>
-        {/* Mobile Card List (< md) — Zero horizontal table scroll on phones */}
+        {/* Mobile Card List (< md) */}
         <div className="space-y-2.5 md:hidden">
           {games.map((game) => {
             const avail = getAvailabilityMeta(
@@ -191,14 +144,13 @@ export function BookshelfView({
                 onClick={() => onSelectGame(game)}
                 className="flex cursor-pointer items-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-3 shadow active:scale-[0.99]"
               >
-                {/* Uncropped Mini Cover */}
-                <div className="relative flex h-20 w-16 shrink-0 items-center justify-center rounded bg-stone-900/70 p-1">
+                <div className="relative flex h-20 w-16 shrink-0 items-center justify-center rounded bg-black/25 p-1">
                   {game.coverUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={game.coverUrl}
                       alt={game.title}
-                      className="max-h-full max-w-full object-contain rounded-[2px]"
+                      className="max-h-full max-w-full rounded-[2px] object-contain"
                     />
                   ) : (
                     <span className="text-[10px] font-bold text-amber-100">
@@ -217,7 +169,6 @@ export function BookshelfView({
                   )}
                 </div>
 
-                {/* Metadata */}
                 <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex items-start justify-between gap-2">
                     <h3 className="truncate text-sm font-bold text-[var(--text-primary)]">
@@ -319,7 +270,7 @@ export function BookshelfView({
                             <img
                               src={game.coverUrl}
                               alt={game.title}
-                              className="h-14 w-12 rounded bg-stone-900/60 p-0.5 object-contain"
+                              className="h-14 w-12 rounded bg-black/25 p-0.5 object-contain"
                             />
                           ) : (
                             <div className="flex h-14 w-12 items-center justify-center rounded bg-stone-800 text-[10px] font-bold">
@@ -443,21 +394,37 @@ export function BookshelfView({
     );
   }
 
-  const planks = buildShelfPlanks(games, groupBy, boxesPerPlank);
+  const groups = buildGroups(games, groupBy);
   const showPlaque = viewMode === "shelf-detailed";
 
   return (
-    <div>
-      {planks.map((plank, idx) => (
-        <WoodenShelfRow
-          key={plank.title ? `${plank.title}-${idx}` : `row-${idx}`}
-          title={plank.title}
-          subtitle={plank.subtitle}
-          totalInGroup={plank.totalInGroup}
-          games={plank.games}
-          onSelectGame={onSelectGame}
-          showPlaque={showPlaque}
-        />
+    <div className="space-y-8">
+      {groups.map((grp, idx) => (
+        <section key={grp.title ? `${grp.title}-${idx}` : `grp-${idx}`}>
+          {grp.title && (
+            <div className="mb-3 flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
+              <h2 className="font-serif text-base font-bold tracking-tight text-[var(--text-primary)] sm:text-lg">
+                {grp.title}
+              </h2>
+              <span className="text-xs font-medium text-[var(--text-muted)]">
+                {grp.games.length}{" "}
+                {grp.games.length === 1 ? "juego" : "juegos"}
+              </span>
+            </div>
+          )}
+
+          {/* Continuous Unified Responsive Grid — No shelf splits */}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+            {grp.games.map((game) => (
+              <GameBoxCard
+                key={game.id}
+                game={game}
+                onSelect={onSelectGame}
+                showPlaque={showPlaque}
+              />
+            ))}
+          </div>
+        </section>
       ))}
     </div>
   );

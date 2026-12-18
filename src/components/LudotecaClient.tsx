@@ -308,23 +308,23 @@ export function LudotecaClient({
 
           {/* Actions Toolbar */}
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-            {/* Wood Theme Switcher (Walnut vs Oak) */}
+            {/* Theme Switcher (Dark vs Light) */}
             <button
               type="button"
               onClick={toggleTheme}
               className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-subtle)] text-xs font-medium text-[var(--text-secondary)] hover:bg-white/5 sm:h-auto sm:w-auto sm:gap-1.5 sm:px-3 sm:py-2"
-              title="Cambiar madera de la estantería (Nogal oscuro / Roble claro)"
-              aria-label="Cambiar tema de madera"
+              title="Cambiar entre tema oscuro y claro"
+              aria-label="Cambiar tema"
             >
               {theme === "walnut" ? (
                 <>
                   <Sun className="h-4 w-4 text-amber-400 sm:h-3.5 sm:w-3.5" />
-                  <span className="hidden sm:inline">Madera Roble</span>
+                  <span className="hidden sm:inline">Tema Claro</span>
                 </>
               ) : (
                 <>
                   <Moon className="h-4 w-4 text-amber-700 sm:h-3.5 sm:w-3.5" />
-                  <span className="hidden sm:inline">Madera Nogal</span>
+                  <span className="hidden sm:inline">Tema Oscuro</span>
                 </>
               )}
             </button>
@@ -386,66 +386,62 @@ export function LudotecaClient({
       {/* Main Content */}
       <main className="mx-auto max-w-7xl px-2.5 pt-4 sm:px-6 sm:pt-6">
         {games.length === 0 ? (
-          /* EMPTY SHELF ONBOARDING */
-          <div className="mt-2 sm:mt-4">
-            <div className="wooden-alcove rounded-t-xl px-4 py-10 text-center sm:px-6 sm:py-14">
-              <div className="mx-auto max-w-lg space-y-4">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-400 sm:h-14 sm:w-14">
-                  <Sparkles className="h-6 w-6 sm:h-7 sm:w-7" />
-                </div>
-                <h2 className="font-serif text-xl font-bold text-amber-50 sm:text-3xl">
-                  Tu estantería está lista para llenarse
-                </h2>
-                <p className="text-xs leading-relaxed text-stone-300 sm:text-sm">
-                  Agregá tus juegos buscando en{" "}
-                  <strong>BoardGameGeek</strong> (con portada completa, nota BGG,
-                  jugadores, tiempo, dificultad y categorías), cargalos
-                  manualmente mientras se aprueba tu token, o probá la estantería
-                  con 6 clásicos de muestra.
-                </p>
+          /* EMPTY COLLECTION ONBOARDING */
+          <div className="mt-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-4 py-10 text-center shadow-lg sm:mt-4 sm:px-6 sm:py-14">
+            <div className="mx-auto max-w-lg space-y-4">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-400 sm:h-14 sm:w-14">
+                <Sparkles className="h-6 w-6 sm:h-7 sm:w-7" />
+              </div>
+              <h2 className="font-serif text-xl font-bold text-[var(--text-primary)] sm:text-3xl">
+                Tu ludoteca está lista para llenarse
+              </h2>
+              <p className="text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
+                Agregá tus juegos buscando en{" "}
+                <strong>BoardGameGeek</strong> (con portada completa, nota BGG,
+                jugadores, tiempo, dificultad y categorías), cargalos
+                manualmente o probá la colección con 6 clásicos de muestra.
+              </p>
 
-                <div className="flex flex-col items-stretch justify-center gap-2.5 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      settings.canEdit
-                        ? setShowAddModal(true)
-                        : setSettingsModalTab("settings")
-                    }
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-xs font-bold text-stone-950 shadow-lg hover:bg-amber-400 sm:py-2.5"
-                  >
-                    <Plus className="h-4 w-4 stroke-[2.5]" />
-                    Agregar mi primer juego
-                  </button>
+              <div className="flex flex-col items-stretch justify-center gap-2.5 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+                <button
+                  type="button"
+                  onClick={() =>
+                    settings.canEdit
+                      ? setShowAddModal(true)
+                      : setSettingsModalTab("settings")
+                  }
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-xs font-bold text-stone-950 shadow-lg hover:bg-amber-400 sm:py-2.5"
+                >
+                  <Plus className="h-4 w-4 stroke-[2.5]" />
+                  Agregar mi primer juego
+                </button>
 
-                  <button
-                    type="button"
-                    disabled={seeding}
-                    onClick={handleSeedDemoGames}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-amber-200/25 bg-stone-900/70 px-4 py-3 text-xs font-semibold text-amber-100 hover:bg-stone-900 sm:py-2.5"
-                  >
-                    {seeding ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : (
-                      <Sparkles className="h-4 w-4 text-amber-400" />
-                    )}
-                    Cargar 6 clásicos de muestra
-                  </button>
-
-                  {!settings.hasBggToken && (
-                    <button
-                      type="button"
-                      onClick={() => setSettingsModalTab("settings")}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-amber-400/35 bg-amber-500/10 px-4 py-3 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 sm:py-2.5"
-                    >
-                      <KeyRound className="h-3.5 w-3.5" />
-                      Pegar Token de BGG
-                    </button>
+                <button
+                  type="button"
+                  disabled={seeding}
+                  onClick={handleSeedDemoGames}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-black/15 px-4 py-3 text-xs font-semibold text-[var(--text-primary)] hover:bg-white/5 sm:py-2.5"
+                >
+                  {seeding ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Sparkles className="h-4 w-4 text-amber-400" />
                   )}
-                </div>
+                  Cargar 6 clásicos de muestra
+                </button>
+
+                {!settings.hasBggToken && (
+                  <button
+                    type="button"
+                    onClick={() => setSettingsModalTab("settings")}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-amber-400/35 bg-amber-500/10 px-4 py-3 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 sm:py-2.5"
+                  >
+                    <KeyRound className="h-3.5 w-3.5" />
+                    Pegar Token de BGG
+                  </button>
+                )}
               </div>
             </div>
-            <div className="wooden-plank w-full" />
           </div>
         ) : (
           <>
